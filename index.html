@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Năm Mới 2027 - Gửi Chị Yêu</title>
+
+    <!-- Thẻ xem trước khi gửi link qua Zalo / Messenger -->
+    <meta property="og:title" content="Chúc Mừng Năm Mới 2027 - Gửi Chị Yêu" />
+    <meta property="og:description" content="Bấm vào để mở quà Tết, xem lời chúc và bốc lì xì nhé!" />
+    <meta property="og:image" content="assets/iu.jpg" />
+
+    <!-- Font chữ tiếng Việt đẹp -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Canvas chạy hiệu ứng hoa rơi & pháo hoa -->
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- Nhạc nền (đổi đường dẫn nếu bạn để chỗ khác) -->
+    <audio id="bgMusic" loop>
+        <source src="assets/nhac-tet.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Nút bật/tắt nhạc ở góc trên -->
+    <button id="musicToggle" class="music-btn hidden" title="Bật/Tắt nhạc">🔊</button>
+
+    <!-- MÀN HÌNH 1: PHONG THƯ CHÀO MỪNG -->
+    <section id="introScreen" class="screen active">
+        <div class="envelope-wrapper" id="openBtn">
+            <div class="envelope">
+                <div class="flap"></div>
+                <div class="letter-preview">Mở ra đi chị ❤️</div>
+                <div class="pocket"></div>
+                <div class="seal">2027</div>
+            </div>
+            <p class="tap-hint">Chạm vào phong thư để mở quà Tết nhé!</p>
+        </div>
+    </section>
+
+    <!-- MÀN HÌNH 2: NỘI DUNG CHÍNH -->
+    <main id="mainScreen" class="screen hidden">
+        <header class="hero">
+            <h1 class="title">Happy New Year 2027</h1>
+            <p class="subtitle">Gửi cô gái đặc biệt nhất của em</p>
+
+            <!-- Đồng hồ đếm ngược đến 00:00:00 01/01/2027 -->
+            <div class="countdown-box">
+                <div id="countdownText" class="countdown-label">Đếm ngược đón Giao thừa 2027</div>
+                <div id="countdown" class="countdown-timer">00 ngày : 00 giờ : 00 phút : 00 giây</div>
+            </div>
+        </header>
+
+        <!-- Khung ảnh + Thư chúc Tết chạy chữ -->
+        <section class="card letter-section">
+            <div class="photo-frame">
+                <!-- Thay ảnh của 2 bạn ở đây -->
+                <img src="assets/iu.jpg" alt="Kỷ niệm của chúng ta" onerror="this.src='https://placehold.co/600x400/b30000/ffd700?text=Them+Anh+Cua+Hai+Dua+Vao+Day'">
+            </div>
+            <div class="letter-content">
+                <h2>Gửi chị yêu,</h2>
+                <p id="typewriterText"></p>
+            </div>
+            <button id="fireworkBtn" class="btn-primary">🎆 Bắn pháo hoa mừng năm mới!</button>
+        </section>
+
+        <!-- Mini-game: Chọn bao lì xì -->
+        <section class="card lixi-section">
+            <h2>🧧 Bốc Lì Xì Đầu Năm</h2>
+            <p class="hint-text">Chọn 1 bao lì xì may mắn để nhận quà từ em nhé!</p>
+            <div class="lixi-grid" id="lixiGrid">
+                <div class="lixi-item" data-index="0">
+                    <div class="lixi-front">
+                        <span>Lộc</span>
+                    </div>
+                </div>
+                <div class="lixi-item" data-index="1">
+                    <div class="lixi-front">
+                        <span>Phát</span>
+                    </div>
+                </div>
+                <div class="lixi-item" data-index="2">
+                    <div class="lixi-front">
+                        <span>Tài</span>
+                    </div>
+                </div>
+                <div class="lixi-item" data-index="3">
+                    <div class="lixi-front">
+                        <span>Yêu</span>
+                    </div>
+                </div>
+            </div>
+            <div id="lixiResult" class="lixi-result hidden"></div>
+        </section>
+
+        <footer>
+            <p>Làm riêng cho chị nhân dịp năm mới 2027 ✨</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

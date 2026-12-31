@@ -1,0 +1,380 @@
+:root {
+    --red-dark: #7a0000;
+    --red-main: #b30000;
+    --red-bright: #e60000;
+    --gold: #ffd700;
+    --gold-soft: #ffe885;
+    --cream: #fff9ec;
+    --text-dark: #3b1a1a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: radial-gradient(circle at top, #b80f0f 0%, #6b0000 100%);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Canvas hoa rơi & pháo hoa nằm phía sau */
+#fxCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Nút bật/tắt nhạc */
+.music-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 100;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: rgba(122, 0, 0, 0.85);
+    color: var(--gold);
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* MÀN HÌNH 1: PHONG THƯ */
+#introScreen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    padding: 20px;
+}
+
+.envelope-wrapper {
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    margin: 0 auto 24px;
+    background: #d11a1a;
+    border-radius: 8px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    transition: transform 0.3s ease;
+}
+
+.envelope-wrapper:hover .envelope {
+    transform: translateY(-6px) scale(1.03);
+}
+
+.pocket {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #c70000, #a30000);
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 0 0 8px 8px;
+    z-index: 3;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #e02424, #b80f0f);
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top;
+    transition: transform 0.7s ease;
+    z-index: 4;
+}
+
+.letter-preview {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 16px;
+    bottom: 16px;
+    background: var(--cream);
+    color: var(--red-main);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    z-index: 2;
+    transition: transform 0.7s ease 0.2s;
+}
+
+.seal {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffe885, #d4a000);
+    color: var(--red-dark);
+    font-weight: 700;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: opacity 0.3s ease;
+}
+
+.envelope-wrapper.opened .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-wrapper.opened .letter-preview {
+    transform: translateY(-70px);
+}
+
+.envelope-wrapper.opened .seal {
+    opacity: 0;
+}
+
+.tap-hint {
+    color: var(--gold-soft);
+    font-size: 16px;
+    font-weight: 600;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* MÀN HÌNH 2: NỘI DUNG CHÍNH */
+#mainScreen {
+    position: relative;
+    z-index: 10;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 36px 16px 60px;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.4rem, 7vw, 3.8rem);
+    color: var(--gold);
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: var(--gold-soft);
+    margin-bottom: 20px;
+}
+
+.countdown-box {
+    display: inline-block;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1.5px solid var(--gold);
+    border-radius: 16px;
+    padding: 14px 22px;
+    backdrop-filter: blur(4px);
+}
+
+.countdown-label {
+    font-size: 0.85rem;
+    color: var(--gold-soft);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.countdown-timer {
+    font-size: clamp(1rem, 4vw, 1.35rem);
+    font-weight: 700;
+    color: #fff;
+}
+
+.card {
+    background: rgba(255, 249, 236, 0.96);
+    color: var(--text-dark);
+    border-radius: 20px;
+    padding: 24px 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--gold);
+}
+
+.photo-frame {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 3px solid var(--red-main);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    object-fit: cover;
+    display: block;
+}
+
+.letter-content h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--red-main);
+    margin-bottom: 10px;
+}
+
+.letter-content p {
+    font-size: 1rem;
+    line-height: 1.75;
+    min-height: 110px;
+    white-space: pre-line;
+}
+
+.btn-primary {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #d90404, #9b0000);
+    color: var(--gold);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(179, 0, 0, 0.35);
+    transition: transform 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+}
+
+/* Lì xì */
+.lixi-section {
+    text-align: center;
+}
+
+.lixi-section h2 {
+    color: var(--red-main);
+    margin-bottom: 6px;
+}
+
+.hint-text {
+    font-size: 0.92rem;
+    color: #6b4040;
+    margin-bottom: 18px;
+}
+
+.lixi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 480px) {
+    .lixi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.lixi-item {
+    cursor: pointer;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.lixi-item:hover {
+    transform: translateY(-6px) rotate(-2deg);
+}
+
+.lixi-item.disabled {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.lixi-item.selected {
+    opacity: 1 !important;
+    transform: scale(1.06);
+}
+
+.lixi-front {
+    background: linear-gradient(180deg, #e01b1b, #9e0000);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.lixi-front span {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--red-dark);
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lixi-result {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #fff1c2;
+    border: 2px dashed var(--red-main);
+    color: var(--red-dark);
+    font-weight: 600;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    color: var(--gold-soft);
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
